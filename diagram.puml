@@ -1,0 +1,48 @@
+@startuml ObjectAdapterPattern
+
+interface FinancialDataSource {
+    +get_json_data()
+}
+
+class TaxCalculator {
+    +get_csv_data()
+}
+
+class AccountingModule {
+    +get_xml_data()
+}
+
+class CreditAuthorizationService {
+    +get_credit_data()
+}
+
+class TaxCalculatorAdapter {
+    -adaptee: TaxCalculator
+    +get_json_data()
+}
+
+class AccountingAdapter {
+    -adaptee: AccountingModule
+    +get_json_data()
+}
+
+class CreditAuthorizationAdapter {
+    -adaptee: CreditAuthorizationService
+    +get_json_data()
+}
+
+class ForecastingFinanceModule {
+    +process_data(source: FinancialDataSource)
+}
+
+FinancialDataSource <|.. TaxCalculatorAdapter
+FinancialDataSource <|.. AccountingAdapter
+FinancialDataSource <|.. CreditAuthorizationAdapter
+
+TaxCalculatorAdapter --> TaxCalculator
+AccountingAdapter --> AccountingModule
+CreditAuthorizationAdapter --> CreditAuthorizationService
+
+ForecastingFinanceModule ..> FinancialDataSource
+
+@enduml
